@@ -11,7 +11,7 @@
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding: 0 !important; margin: 0 !important; }
-      .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 0.6cm 1.2cm !important; }
+      .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 0.8cm 1.5cm !important; }
     }
     .font-surat { font-family: 'Times New Roman', Times, serif; }
   </style>
@@ -44,29 +44,29 @@
   </div>
 
   <!-- LEMBAR KERTAS SURAT A4 -->
-  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-6 sm:p-8 shadow-md border border-slate-300 text-black leading-snug">
+  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-6 sm:p-8 shadow-md border border-slate-300 text-black leading-normal">
     
     <!-- KOP SURAT -->
-    <div class="text-center border-b-4 border-double border-black pb-2 mb-2">
-      <h2 id="out-kop1" class="text-xs sm:text-sm font-bold uppercase tracking-wide">Rukun Tetangga 05 / Rukun Warga 23</h2>
-      <h1 id="out-kop2" class="text-sm sm:text-base font-bold uppercase tracking-wider">Kelurahan Cibeureum Kecamatan Cimahi Selatan</h1>
-      <h3 id="out-kop3" class="text-xs sm:text-sm font-bold uppercase">Kota Cimahi</h3>
-      <p id="out-kop-alamat" class="text-[10px] italic mt-0.5">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
+    <div class="text-center border-b-4 border-double border-black pb-2 mb-3">
+      <h2 id="out-kop1" class="text-sm font-bold uppercase tracking-wide">Rukun Tetangga 05 / Rukun Warga 23</h2>
+      <h1 id="out-kop2" class="text-base font-bold uppercase tracking-wider">Kelurahan Cibeureum Kecamatan Cimahi Selatan</h1>
+      <h3 id="out-kop3" class="text-sm font-bold uppercase">Kota Cimahi</h3>
+      <p id="out-kop-alamat" class="text-[11px] italic mt-0.5">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
     </div>
 
     <!-- JUDUL & NOMOR SURAT -->
-    <div class="text-center mb-2">
-      <h4 class="text-xs sm:text-sm font-bold underline uppercase">SURAT PENGANTAR</h4>
-      <p class="text-xs mt-0.5">Nomor: <span id="out-nomor" class="font-bold">Memuat nomor...</span></p>
+    <div class="text-center mb-3">
+      <h4 class="text-sm font-bold underline uppercase">SURAT PENGANTAR</h4>
+      <p class="text-xs mt-0.5">Nomor: <span id="out-nomor" class="font-bold">Menghasilkan nomor...</span></p>
     </div>
 
     <!-- REDAKSI PEMBUKA -->
-    <p id="out-pembuka" class="mb-2 text-justify" style="font-size: var(--body-size, 11pt);">
+    <p id="out-pembuka" class="mb-2 text-justify" style="font-size: var(--body-size, 12pt);">
       Yang bertanda tangan di bawah ini Ketua RT 05 / RW 23 Kelurahan Cibeureum, Kecamatan Cimahi Selatan, Kota Cimahi, dengan ini menerangkan bahwa warga kami:
     </p>
 
     <!-- BIODATA WARGA -->
-    <table class="w-full mb-2 leading-tight" style="font-size: var(--table-size, 11pt);">
+    <table class="w-full mb-2 leading-snug" style="font-size: var(--table-size, 12pt);">
       <tr>
         <td class="w-44 py-0.5 font-semibold">Nama Lengkap</td>
         <td class="w-3 py-0.5">:</td>
@@ -120,20 +120,20 @@
     </table>
 
     <!-- REDAKSI PENUTUP -->
-    <p id="out-penutup" class="mb-2 text-justify" style="font-size: var(--body-size, 11pt);">
+    <p id="out-penutup" class="mb-3 text-justify" style="font-size: var(--body-size, 12pt);">
       Demikian surat pengantar ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya.
     </p>
 
     <!-- AREA PENANDATANGAN -->
-    <div class="grid grid-cols-2 text-center mt-1" style="font-size: var(--body-size, 11pt);">
+    <div class="grid grid-cols-2 text-center mt-1" style="font-size: var(--body-size, 12pt);">
       <div>
         <p class="mb-0.5">Mengetahui,</p>
-        <p class="font-bold mb-14">Ketua RW 23 Kel. Cibeureum</p>
+        <p class="font-bold mb-16">Ketua RW 23 Kel. Cibeureum</p>
         <p id="out-nama-rw" class="font-bold underline">( ........................................ )</p>
       </div>
       <div>
         <p class="mb-0.5">Cimahi, <span id="tanggal-hari-ini"></span></p>
-        <p class="font-bold mb-14">Ketua RT 05 / RW 23</p>
+        <p class="font-bold mb-16">Ketua RT 05 / RW 23</p>
         <p id="out-nama-rt" class="font-bold underline">( ........................................ )</p>
       </div>
     </div>
@@ -204,7 +204,6 @@
       document.getElementById('out-jenis').textContent = data.jenis_surat;
       document.getElementById('out-keperluan').textContent = data.keperluan || 'Pengurusan administrasi kependudukan';
 
-      // Perbaikan logika nomor surat agar selalu muncul (baik sudah teregister maupun saat baru dibuka)
       if (data.nomor_surat && data.teregister) {
         document.getElementById('out-nomor').textContent = data.nomor_surat;
         nextUrutTerhitung = data.nomor_urut || 1;
