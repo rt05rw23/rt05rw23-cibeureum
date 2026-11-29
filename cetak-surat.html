@@ -11,7 +11,7 @@
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding: 0 !important; margin: 0 !important; }
-      .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 1cm 1.5cm !important; }
+      .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 0.6cm 1.2cm !important; }
     }
     .font-surat { font-family: 'Times New Roman', Times, serif; }
   </style>
@@ -19,7 +19,7 @@
 <body class="bg-slate-200 py-6 px-4 text-slate-800">
 
   <!-- PANEL KONTROL ATAS (Tidak ikut tercetak) -->
-  <div class="no-print max-w-4xl mx-auto mb-5 space-y-4">
+  <div class="no-print max-w-4xl mx-auto mb-4 space-y-3">
     <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
@@ -30,13 +30,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <a href="edit-template.html" target="_blank" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3.5 py-2.5 rounded-xl transition">
-          Edit Ukuran Font & Kop Surat
+        <a href="edit-template.html" target="_blank" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl transition">
+          Edit Template & Font
         </a>
-        <button id="btn-sahkan-cetak" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+        <button id="btn-sahkan-cetak" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition">
           Sahkan, Register & Cetak PDF
         </button>
-        <button onclick="window.close()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold px-3.5 py-2.5 rounded-xl transition">
+        <button onclick="window.close()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold px-3 py-2 rounded-xl transition">
           Tutup
         </button>
       </div>
@@ -44,103 +44,107 @@
   </div>
 
   <!-- LEMBAR KERTAS SURAT A4 -->
-  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-8 sm:p-10 shadow-md border border-slate-300 text-black leading-relaxed">
+  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-6 sm:p-8 shadow-md border border-slate-300 text-black leading-snug">
     
     <!-- KOP SURAT -->
-    <div class="text-center border-b-4 border-double border-black pb-2 mb-4">
-      <h2 id="out-kop1" class="text-sm font-bold uppercase tracking-wide">Rukun Tetangga 05 / Rukun Warga 23</h2>
-      <h1 id="out-kop2" class="text-base font-bold uppercase tracking-wider">Kelurahan Cibeureum Kecamatan Cimahi Selatan</h1>
-      <h3 id="out-kop3" class="text-sm font-bold uppercase">Kota Cimahi</h3>
-      <p id="out-kop-alamat" class="text-[11px] italic mt-0.5">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
+    <div class="text-center border-b-4 border-double border-black pb-2 mb-2">
+      <h2 id="out-kop1" class="text-xs sm:text-sm font-bold uppercase tracking-wide">Rukun Tetangga 05 / Rukun Warga 23</h2>
+      <h1 id="out-kop2" class="text-sm sm:text-base font-bold uppercase tracking-wider">Kelurahan Cibeureum Kecamatan Cimahi Selatan</h1>
+      <h3 id="out-kop3" class="text-xs sm:text-sm font-bold uppercase">Kota Cimahi</h3>
+      <p id="out-kop-alamat" class="text-[10px] italic mt-0.5">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
     </div>
 
     <!-- JUDUL & NOMOR SURAT -->
-    <div class="text-center mb-4">
-      <h4 class="text-sm font-bold underline uppercase">SURAT PENGANTAR</h4>
-      <p class="text-xs mt-0.5">Nomor: <span id="out-nomor" class="font-semibold">Memuat nomor...</span></p>
+    <div class="text-center mb-2">
+      <h4 class="text-xs sm:text-sm font-bold underline uppercase">SURAT PENGANTAR</h4>
+      <p class="text-xs mt-0.5">Nomor: <span id="out-nomor" class="font-bold">Memuat nomor...</span></p>
     </div>
 
     <!-- REDAKSI PEMBUKA -->
-    <p id="out-pembuka" class="mb-3 text-justify" style="font-size: var(--body-size, 12pt);">
+    <p id="out-pembuka" class="mb-2 text-justify" style="font-size: var(--body-size, 11pt);">
       Yang bertanda tangan di bawah ini Ketua RT 05 / RW 23 Kelurahan Cibeureum, Kecamatan Cimahi Selatan, Kota Cimahi, dengan ini menerangkan bahwa warga kami:
     </p>
 
     <!-- BIODATA WARGA -->
-    <table class="w-full mb-3 leading-normal" style="font-size: var(--table-size, 12pt);">
+    <table class="w-full mb-2 leading-tight" style="font-size: var(--table-size, 11pt);">
       <tr>
-        <td class="w-44 py-1 font-semibold">Nama Lengkap</td>
-        <td class="w-3 py-1">:</td>
-        <td class="py-1 font-bold uppercase" id="out-nama">-</td>
+        <td class="w-44 py-0.5 font-semibold">Nama Lengkap</td>
+        <td class="w-3 py-0.5">:</td>
+        <td class="py-0.5 font-bold uppercase" id="out-nama">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">No. Kartu Keluarga (KK)</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-nokk">-</td>
+        <td class="py-0.5 font-semibold">No. Kartu Keluarga (KK)</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-nokk">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">NIK</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-nik">-</td>
+        <td class="py-0.5 font-semibold">NIK</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-nik">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Tempat, Tanggal Lahir</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-ttl">-</td>
+        <td class="py-0.5 font-semibold">Tempat, Tanggal Lahir</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-ttl">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Jenis Kelamin</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-jk">-</td>
+        <td class="py-0.5 font-semibold">Jenis Kelamin</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-jk">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Agama</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-agama">-</td>
+        <td class="py-0.5 font-semibold">Agama</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-agama">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Pekerjaan</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-pekerjaan">-</td>
+        <td class="py-0.5 font-semibold">Pekerjaan</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-pekerjaan">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold align-top">Alamat</td>
-        <td class="py-1 font-semibold align-top">:</td>
-        <td class="py-1" id="out-alamat">-</td>
+        <td class="py-0.5 font-semibold align-top">Alamat</td>
+        <td class="py-0.5 font-semibold align-top">:</td>
+        <td class="py-0.5" id="out-alamat">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold align-top">Pengantar Untuk</td>
-        <td class="py-1 font-semibold align-top">:</td>
-        <td class="py-1 font-bold" id="out-jenis">-</td>
+        <td class="py-0.5 font-semibold align-top">Pengantar Untuk</td>
+        <td class="py-0.5 font-semibold align-top">:</td>
+        <td class="py-0.5 font-bold" id="out-jenis">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold align-top">Keperluan / Maksud</td>
-        <td class="py-1 font-semibold align-top">:</td>
-        <td class="py-1" id="out-keperluan">-</td>
+        <td class="py-0.5 font-semibold align-top">Keperluan / Maksud</td>
+        <td class="py-0.5 font-semibold align-top">:</td>
+        <td class="py-0.5" id="out-keperluan">-</td>
       </tr>
     </table>
 
     <!-- REDAKSI PENUTUP -->
-    <p id="out-penutup" class="mb-4 text-justify" style="font-size: var(--body-size, 12pt);">
+    <p id="out-penutup" class="mb-2 text-justify" style="font-size: var(--body-size, 11pt);">
       Demikian surat pengantar ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya.
     </p>
 
-    <!-- AREA PENANDATANGAN (Jarak Tanda Tangan Diperbesar) -->
-    <div class="grid grid-cols-2 text-center mt-2" style="font-size: var(--body-size, 12pt);">
+    <!-- AREA PENANDATANGAN -->
+    <div class="grid grid-cols-2 text-center mt-1" style="font-size: var(--body-size, 11pt);">
       <div>
         <p class="mb-0.5">Mengetahui,</p>
-        <p class="font-bold mb-20">Ketua RW 23 Kel. Cibeureum</p>
+        <p class="font-bold mb-14">Ketua RW 23 Kel. Cibeureum</p>
         <p id="out-nama-rw" class="font-bold underline">( ........................................ )</p>
       </div>
       <div>
         <p class="mb-0.5">Cimahi, <span id="tanggal-hari-ini"></span></p>
-        <p class="font-bold mb-20">Ketua RT 05 / RW 23</p>
+        <p class="font-bold mb-14">Ketua RT 05 / RW 23</p>
         <p id="out-nama-rt" class="font-bold underline">( ........................................ )</p>
       </div>
     </div>
 
     <!-- QR CODE VALIDASI -->
-    <div class="mt-3 pt-2 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
+    <div class="mt-2 pt-1 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
       <div id="qrcode" class="p-1 bg-white border border-slate-200 rounded"></div>
+      <p class="text-[9px] text-slate-600 mt-0.5 font-sans leading-tight">
+        Pindai (Scan) QR Code di atas untuk memvalidasi keaslian surat pengantar digital RT 05 / RW 23.
+      </p>
+    </div>
 
   </div>
 
@@ -178,11 +182,14 @@
     }
 
     async function loadSuratData() {
-      if (!suratId) return;
+      if (!suratId) {
+        alert('ID Surat tidak ditemukan pada URL!');
+        return;
+      }
 
       const { data, error } = await supabase.from('pengajuan_surat').select('*').eq('id', suratId).single();
       if (error || !data) {
-        alert('Data surat tidak ditemukan!');
+        alert('Data surat tidak ditemukan di database!');
         return;
       }
 
@@ -197,6 +204,7 @@
       document.getElementById('out-jenis').textContent = data.jenis_surat;
       document.getElementById('out-keperluan').textContent = data.keperluan || 'Pengurusan administrasi kependudukan';
 
+      // Perbaikan logika nomor surat agar selalu muncul (baik sudah teregister maupun saat baru dibuka)
       if (data.nomor_surat && data.teregister) {
         document.getElementById('out-nomor').textContent = data.nomor_surat;
         nextUrutTerhitung = data.nomor_urut || 1;
@@ -230,8 +238,8 @@
       document.getElementById('qrcode').innerHTML = '';
       new QRCode(document.getElementById('qrcode'), {
         text: urlValidasi,
-        width: 75,
-        height: 75,
+        width: 65,
+        height: 65,
         colorDark: '#000000',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.M
