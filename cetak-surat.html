@@ -11,7 +11,7 @@
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding: 0 !important; margin: 0 !important; }
-      .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 1.5cm 2cm !important; }
+      .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 1cm 1.5cm !important; }
     }
     .font-surat { font-family: 'Times New Roman', Times, serif; }
   </style>
@@ -110,105 +110,105 @@
 
   </div>
 
-  <!-- LEMBAR KERTAS SURAT A4 -->
-  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-10 sm:p-14 shadow-md border border-slate-300 text-black leading-relaxed">
+  <!-- LEMBAR KERTAS SURAT A4 (Dibuat ringkas pas 1 halaman) -->
+  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-8 sm:p-10 shadow-md border border-slate-300 text-black leading-snug">
     
     <!-- KOP SURAT -->
-    <div class="text-center border-b-4 border-double border-black pb-3 mb-6">
-      <h2 id="out-kop1" class="text-base font-bold uppercase tracking-wide">Rukun Tetangga 05 / Rukun Warga 23</h2>
-      <h1 id="out-kop2" class="text-xl font-bold uppercase tracking-wider">Kelurahan Cibeureum Kecamatan Cimahi Selatan</h1>
-      <h3 id="out-kop3" class="text-base font-bold uppercase">Kota Cimahi</h3>
-      <p id="out-kop-alamat" class="text-xs italic mt-1">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
+    <div class="text-center border-b-4 border-double border-black pb-2 mb-4">
+      <h2 id="out-kop1" class="text-sm font-bold uppercase tracking-wide">Rukun Tetangga 05 / Rukun Warga 23</h2>
+      <h1 id="out-kop2" class="text-base font-bold uppercase tracking-wider">Kelurahan Cibeureum Kecamatan Cimahi Selatan</h1>
+      <h3 id="out-kop3" class="text-sm font-bold uppercase">Kota Cimahi</h3>
+      <p id="out-kop-alamat" class="text-[11px] italic mt-0.5">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
     </div>
 
     <!-- JUDUL & NOMOR SURAT (Konsisten: SURAT PENGANTAR) -->
-    <div class="text-center mb-6">
-      <h4 class="text-base font-bold underline uppercase">SURAT PENGANTAR</h4>
-      <p class="text-sm mt-0.5">Nomor: <span id="out-nomor" class="font-semibold">Memuat nomor...</span></p>
+    <div class="text-center mb-4">
+      <h4 class="text-sm font-bold underline uppercase">SURAT PENGANTAR</h4>
+      <p class="text-xs mt-0.5">Nomor: <span id="out-nomor" class="font-semibold">Memuat nomor...</span></p>
     </div>
 
     <!-- REDAKSI PEMBUKA -->
-    <p id="out-pembuka" class="text-sm mb-4 text-justify">
+    <p id="out-pembuka" class="text-xs mb-3 text-justify">
       Yang bertanda tangan di bawah ini Ketua RT 05 / RW 23 Kelurahan Cibeureum, Kecamatan Cimahi Selatan, Kota Cimahi, dengan ini menerangkan bahwa warga kami:
     </p>
 
     <!-- BIODATA WARGA -->
-    <table class="w-full text-sm mb-5">
+    <table class="w-full text-xs mb-3 leading-normal">
       <tr>
-        <td class="w-48 py-1 font-semibold">Nama Lengkap</td>
-        <td class="w-4 py-1">:</td>
-        <td class="py-1 font-bold uppercase" id="out-nama" contenteditable="true">Memuat...</td>
+        <td class="w-44 py-0.5 font-semibold">Nama Lengkap</td>
+        <td class="w-3 py-0.5">:</td>
+        <td class="py-0.5 font-bold uppercase" id="out-nama" contenteditable="true">Memuat...</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">No. Kartu Keluarga (KK)</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-nokk" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold">No. Kartu Keluarga (KK)</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-nokk" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">NIK</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-nik" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold">NIK</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-nik" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Tempat, Tanggal Lahir</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-ttl" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold">Tempat, Tanggal Lahir</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-ttl" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Jenis Kelamin</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-jk" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold">Jenis Kelamin</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-jk" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Agama</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-agama" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold">Agama</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-agama" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold">Pekerjaan</td>
-        <td class="py-1">:</td>
-        <td class="py-1" id="out-pekerjaan" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold">Pekerjaan</td>
+        <td class="py-0.5">:</td>
+        <td class="py-0.5" id="out-pekerjaan" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold align-top">Alamat</td>
-        <td class="py-1 font-semibold align-top">:</td>
-        <td class="py-1" id="out-alamat" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold align-top">Alamat</td>
+        <td class="py-0.5 font-semibold align-top">:</td>
+        <td class="py-0.5" id="out-alamat" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold align-top">Pengantar Untuk</td>
-        <td class="py-1 font-semibold align-top">:</td>
-        <td class="py-1 font-bold" id="out-jenis" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold align-top">Pengantar Untuk</td>
+        <td class="py-0.5 font-semibold align-top">:</td>
+        <td class="py-0.5 font-bold" id="out-jenis" contenteditable="true">-</td>
       </tr>
       <tr>
-        <td class="py-1 font-semibold align-top">Keperluan / Maksud</td>
-        <td class="py-1 font-semibold align-top">:</td>
-        <td class="py-1" id="out-keperluan" contenteditable="true">-</td>
+        <td class="py-0.5 font-semibold align-top">Keperluan / Maksud</td>
+        <td class="py-0.5 font-semibold align-top">:</td>
+        <td class="py-0.5" id="out-keperluan" contenteditable="true">-</td>
       </tr>
     </table>
 
     <!-- REDAKSI PENUTUP -->
-    <p id="out-penutup" class="text-sm mb-8 text-justify">
+    <p id="out-penutup" class="text-xs mb-4 text-justify">
       Demikian surat pengantar ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya.
     </p>
 
     <!-- AREA PENANDATANGAN -->
-    <div class="grid grid-cols-2 text-sm text-center mt-6">
+    <div class="grid grid-cols-2 text-xs text-center mt-3">
       <div>
-        <p class="mb-1">Mengetahui,</p>
-        <p class="font-bold mb-20">Ketua RW 23 Kel. Cibeureum</p>
+        <p class="mb-0.5">Mengetahui,</p>
+        <p class="font-bold mb-12">Ketua RW 23 Kel. Cibeureum</p>
         <p id="out-nama-rw" class="font-bold underline">( ........................................ )</p>
       </div>
       <div>
-        <p class="mb-1">Cimahi, <span id="tanggal-hari-ini"></span></p>
-        <p class="font-bold mb-20">Ketua RT 05 / RW 23</p>
+        <p class="mb-0.5">Cimahi, <span id="tanggal-hari-ini"></span></p>
+        <p class="font-bold mb-12">Ketua RT 05 / RW 23</p>
         <p id="out-nama-rt" class="font-bold underline">( ........................................ )</p>
       </div>
     </div>
 
     <!-- QR CODE VALIDASI KEASLIAN SURAT -->
-    <div class="mt-8 pt-4 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
-      <div id="qrcode" class="p-1.5 bg-white border border-slate-200 rounded"></div>
-      <p class="text-[10px] text-slate-600 mt-1.5 font-sans">
+    <div class="mt-4 pt-2 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
+      <div id="qrcode" class="p-1 bg-white border border-slate-200 rounded"></div>
+      <p class="text-[9px] text-slate-600 mt-1 font-sans">
         Pindai (Scan) QR Code di atas untuk memvalidasi keaslian surat pengantar digital RT 05 / RW 23.
       </p>
     </div>
@@ -356,8 +356,8 @@
       document.getElementById('qrcode').innerHTML = '';
       new QRCode(document.getElementById('qrcode'), {
         text: urlValidasi,
-        width: 90,
-        height: 90,
+        width: 75,
+        height: 75,
         colorDark: '#000000',
         colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.M
