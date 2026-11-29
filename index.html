@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-surat { font-family: 'Times New Roman', Times, serif; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -160,12 +159,12 @@
         </form>
       </div>
 
-      <!-- Status Pengajuan Terbaru & Fitur Pencarian & Konfirmasi NIK Review Tab Baru -->
+      <!-- Status Pengajuan Terbaru & Fitur Pencarian & Konfirmasi NIK Unduh PDF -->
       <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="text-xl font-bold text-slate-900">Pantau Status Pengajuan</h3>
-            <p class="text-xs text-slate-500">Cari nama Anda dan pratinjau surat jika sudah selesai</p>
+            <p class="text-xs text-slate-500">Cari nama Anda dan unduh surat jika sudah selesai</p>
           </div>
           <div>
             <input type="text" id="search-surat" placeholder="Cari nama / jenis surat..." class="w-full sm:w-56 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
@@ -213,7 +212,7 @@
             </tr>
           </thead>
           <tbody id="tabel-kas" class="divide-y divide-slate-100 text-sm">
-            <tr><td colspan="4" class="py-4 text-center text-slate-400 text-xs">Memuat data kas...</td></tr>
+            <tr><td colspan="4" class="py-4 text-center text-slate-400 text-xs">Belum ada catatan transaksi kas.</td></tr>
           </tbody>
         </table>
       </div>
@@ -343,7 +342,7 @@
       tbody.innerHTML = filtered.slice(0, 10).map(s => {
         let aksiBtn = `<span class="text-xs text-slate-400 italic">Belum tersedia</span>`;
         if (s.status === 'Selesai' && s.teregister) {
-          aksiBtn = `<button onclick="bukaReviewPDF('${s.id}', '${s.nama_pemohon}')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg shadow-sm transition">Pratinjau PDF</button>`;
+          aksiBtn = `<button onclick="prosesUnduh('${s.id}', '${s.nama_pemohon}')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3 py-1.5 rounded-lg shadow-sm transition">Unduh PDF</button>`;
         } else if (s.status === 'Selesai') {
           aksiBtn = `<span class="text-xs text-amber-600 font-medium">Menunggu Paraf RT</span>`;
         }
@@ -363,9 +362,9 @@
       }).join('');
     }
 
-    // Mekanisme Konfirmasi NIK & Buka Review di Tab Baru
-    window.bukaReviewPDF = async function(suratId, namaPemohon) {
-      const inputNik = prompt(`Konfirmasi Keamanan Pemohon\n\nMasukkan 16 digit NIK milik Saudara/i "${namaPemohon}" untuk melihat pratinjau surat pengantar:`);
+    // Mekanisme Keamanan NIK & Buka Halaman Cetak di Tab Baru
+    window.prosesUnduh = function(suratId, namaPemohon) {
+      const inputNik = prompt(`Konfirmasi Keamanan Pemohon\n\nMasukkan 16 digit NIK milik Saudara/i "${namaPemohon}" untuk mengunduh surat pengantar:`);
       if (!inputNik) return;
 
       const targetSurat = allSuratData.find(item => item.id === suratId);
@@ -374,109 +373,8 @@
         return;
       }
 
-      // Ambil template pengaturan kop dari database
-      const { data: tpl } = await supabase.from('pengaturan_surat').select('*').eq('id', 'default').single();
-
-      const tglSah = targetSurat.tgl_ttd ? new Date(targetSurat.tgl_ttd) : new Date();
-      const tglFormat = tglSah.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-      const urlValidasi = `${window.location.origin}/validasi.html?id=${suratId}`;
-
-      // Buat jendela/tab baru untuk pratinjau surat secara dinamis
-      const win = window.open('', '_blank');
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="id">
-        <head>
-          <meta charset="UTF-8">
-          <title>Pratinjau Surat Pengantar - ${targetSurat.nama_pemohon}</title>
-          <script src="https://cdn.tailwindcss.com"></script>
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-          <style>
-            @media print {
-              .no-print { display: none !important; }
-              body { background: white !important; padding: 0 !important; margin: 0 !important; }
-              .kertas-a4 { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 1.5cm 2cm !important; }
-            }
-            .font-surat { font-family: 'Times New Roman', Times, serif; }
-          </style>
-        </head>
-        <body class="bg-slate-200 py-8 px-4 text-slate-800">
-          <div class="no-print max-w-3xl mx-auto mb-6 bg-white p-4 rounded-xl shadow-sm flex items-center justify-between">
-            <p class="text-xs sm:text-sm font-bold text-slate-800">Pratinjau Dokumen Resmi (Siap Unduh / Cetak)</p>
-            <button onclick="window.print()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg shadow-sm transition">
-              Cetak / Simpan PDF
-            </button>
-          </div>
-
-          <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-10 sm:p-14 shadow-md border border-slate-300 text-black leading-relaxed">
-            <div style="text-align: center; border-bottom: 4px double black; padding-bottom: 12px; margin-bottom: 24px;">
-              <h2 style="font-size: 14pt; font-weight: bold; text-transform: uppercase;">${tpl?.kop_baris1 || 'Rukun Tetangga 05 / Rukun Warga 23'}</h2>
-              <h1 style="font-size: 16pt; font-weight: bold; text-transform: uppercase;">${tpl?.kop_baris2 || 'Kelurahan Cibeureum Kecamatan Cimahi Selatan'}</h1>
-              <h3 style="font-size: 14pt; font-weight: bold; text-transform: uppercase;">${tpl?.kop_baris3 || 'Kota Cimahi'}</h3>
-              <p style="font-size: 10pt; font-style: italic; margin-top: 4px;">${tpl?.kop_alamat || 'Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi'}</p>
-            </div>
-
-            <div style="text-align: center; margin-bottom: 24px;">
-              <h4 style="font-size: 14pt; font-weight: bold; text-decoration: underline; text-transform: uppercase;">SURAT PENGANTAR</h4>
-              <p style="font-size: 11pt; margin-top: 4px;">Nomor: <span style="font-weight: bold;">${targetSurat.nomor_surat || '-'}</span></p>
-            </div>
-
-            <p style="font-size: 11pt; margin-bottom: 16px; text-align: justify; line-height: 1.5;">
-              ${tpl?.redaksi_pembuka || 'Yang bertanda tangan di bawah ini Ketua RT 05 / RW 23 Kelurahan Cibeureum, Kecamatan Cimahi Selatan, Kota Cimahi, dengan ini menerangkan bahwa warga kami:'}
-            </p>
-
-            <table style="width: 100%; font-size: 11pt; margin-bottom: 20px; border-collapse: collapse; line-height: 1.6;">
-              <tr><td style="width: 35%; font-weight: bold;">Nama Lengkap</td><td style="width: 5%;">:</td><td style="width: 60%; font-weight: bold; text-transform: uppercase;">${targetSurat.nama_pemohon}</td></tr>
-              <tr><td style="font-weight: bold;">No. Kartu Keluarga (KK)</td><td>:</td><td>${targetSurat.no_kk || '-'}</td></tr>
-              <tr><td style="font-weight: bold;">NIK</td><td>:</td><td>${targetSurat.nik}</td></tr>
-              <tr><td style="font-weight: bold;">Tempat, Tanggal Lahir</td><td>:</td><td>${targetSurat.ttl || '-'}</td></tr>
-              <tr><td style="font-weight: bold;">Jenis Kelamin</td><td>:</td><td>${targetSurat.jenis_kelamin || '-'}</td></tr>
-              <tr><td style="font-weight: bold;">Agama</td><td>:</td><td>${targetSurat.agama || '-'}</td></tr>
-              <tr><td style="font-weight: bold;">Pekerjaan</td><td>:</td><td>${targetSurat.pekerjaan || '-'}</td></tr>
-              <tr><td style="font-weight: bold; vertical-align: top;">Alamat</td><td style="vertical-align: top;">:</td><td>${targetSurat.alamat || '-'}</td></tr>
-              <tr><td style="font-weight: bold; vertical-align: top;">Pengantar Untuk</td><td style="vertical-align: top;">:</td><td style="font-weight: bold;">${targetSurat.jenis_surat}</td></tr>
-              <tr><td style="font-weight: bold; vertical-align: top;">Keperluan / Maksud</td><td style="vertical-align: top;">:</td><td>${targetSurat.keperluan || targetSurat.jenis_surat}</td></tr>
-            </table>
-
-            <p style="font-size: 11pt; margin-bottom: 30px; text-align: justify; line-height: 1.5;">
-              ${tpl?.redaksi_penutup || 'Demikian surat pengantar ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya.'}
-            </p>
-
-            <div style="display: flex; justify-content: space-between; font-size: 11pt; text-align: center; margin-top: 20px;">
-              <div style="width: 40%;">
-                <p>Mengetahui,</p>
-                <p style="font-weight: bold; margin-bottom: 60px;">Ketua RW 23 Kel. Cibeureum</p>
-                <p style="font-weight: bold; text-decoration: underline;">${tpl?.nama_rw || '( ........................................ )'}</p>
-              </div>
-              <div style="width: 40%;">
-                <p>Cimahi, ${tglFormat}</p>
-                <p style="font-weight: bold; margin-bottom: 60px;">Ketua RT 05 / RW 23</p>
-                <p style="font-weight: bold; text-decoration: underline;">${tpl?.nama_rt || '( ........................................ )'}</p>
-              </div>
-            </div>
-
-            <div style="margin-top: 30px; padding-top: 15px; border-top: 1px dashed #94a3b8; display: flex; flex-direction: column; align-items: center; text-align: center;">
-              <div id="qrcode" style="padding: 4px; background: white; border: 1px solid #cbd5e1; border-radius: 4px;"></div>
-              <p style="font-size: 8pt; color: #64748b; margin-top: 6px; font-family: sans-serif;">
-                Pindai (Scan) QR Code di atas untuk memvalidasi keaslian surat pengantar digital RT 05 / RW 23.
-              </p>
-            </div>
-          </div>
-
-          <script>
-            new QRCode(document.getElementById('qrcode'), {
-              text: "${urlValidasi}",
-              width: 80,
-              height: 80,
-              colorDark: '#000000',
-              colorLight: '#ffffff',
-              correctLevel: QRCode.CorrectLevel.M
-            });
-          </script>
-        </body>
-        </html>
-      `);
-      win.document.close();
+      // Jika NIK sesuai, buka halaman cetak dengan menyertakan ID
+      window.open(`cetak-surat.html?id=${suratId}`, '_blank');
     };
 
     document.getElementById('search-surat').addEventListener('input', (e) => {
