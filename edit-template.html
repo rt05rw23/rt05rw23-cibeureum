@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan & Editor Template Surat - RT 05 / RW 23</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased py-10 px-4">
+
+  <div class="max-w-3xl mx-auto space-y-6">
+    
+    <!-- Header -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Pengaturan & Editor Template Surat</h1>
+        <p class="text-xs text-slate-500 mt-1">Ubah ukuran font, kop instansi, redaksi, dan penandatangan secara permanen di database.</p>
+      </div>
+      <a href="admin.html" class="inline-block text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl transition text-center">
+        &larr; Kembali ke Portal Pengurus
+      </a>
+    </div>
+
+    <!-- Form Pengaturan -->
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+      
+      <!-- Pengaturan Ukuran Font -->
+      <div class="border-b border-slate-100 pb-4">
+        <h2 class="text-sm font-bold text-slate-900 mb-3">Pengaturan Ukuran Font Surat</h2>
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Ukuran Font Isi / Body Surat</label>
+            <select id="font-size-body" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="11pt">11 pt (Standar)</option>
+              <option value="12pt">12 pt (Lebih Besar & Jelas)</option>
+              <option value="13pt">13 pt (Besar)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Ukuran Font Tabel Biodata</label>
+            <select id="font-size-table" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="11pt">11 pt (Standar)</option>
+              <option value="12pt">12 pt (Lebih Besar & Jelas)</option>
+              <option value="13pt">13 pt (Besar)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kop Surat -->
+      <div class="border-b border-slate-100 pb-4 space-y-3">
+        <h2 class="text-sm font-bold text-slate-900">Kop Surat & Instansi</h2>
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kop Baris 1 (RT / RW)</label>
+            <input type="text" id="kop1" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kop Baris 2 (Kelurahan & Kecamatan)</label>
+            <input type="text" id="kop2" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kop Baris 3 (Kota / Kabupaten)</label>
+            <input type="text" id="kop3" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Alamat Sekretariat</label>
+            <input type="text" id="kop-alamat" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+        </div>
+      </div>
+
+      <!-- Redaksi & Penandatangan -->
+      <div class="space-y-3 text-xs">
+        <h2 class="text-sm font-bold text-slate-900">Redaksi Surat & Pejabat Penandatangan</h2>
+        
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Ketua RT 05</label>
+            <input type="text" id="nama-rt" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Ketua RW 23</label>
+            <input type="text" id="nama-rw" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Redaksi Pembuka Surat</label>
+          <textarea id="pembuka" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Redaksi Penutup Surat</label>
+          <textarea id="penutup" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+        </div>
+      </div>
+
+      <!-- Tombol Simpan -->
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+        <span id="status-info" class="text-xs text-emerald-600 font-medium"></span>
+        <button id="btn-simpan" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          Simpan Perubahan Template
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from './js/config.js';
+
+    async function muatDataTemplate() {
+      const { data, error } = await supabase.from('pengaturan_surat').select('*').eq('id', 'default').single();
+      if (data) {
+        document.getElementById('font-size-body').value = data.font_size_body || '12pt';
+        document.getElementById('font-size-table').value = data.font_size_table || '12pt';
+        document.getElementById('kop1').value = data.kop_baris1 || '';
+        document.getElementById('kop2').value = data.kop_baris2 || '';
+        document.getElementById('kop3').value = data.kop_baris3 || '';
+        document.getElementById('kop-alamat').value = data.kop_alamat || '';
+        document.getElementById('pembuka').value = data.redaksi_pembuka || '';
+        document.getElementById('penutup').value = data.redaksi_penutup || '';
+        document.getElementById('nama-rt').value = data.nama_rt || '';
+        document.getElementById('nama-rw').value = data.nama_rw || '';
+      }
+    }
+
+    document.getElementById('btn-simpan').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-simpan');
+      const info = document.getElementById('status-info');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const payload = {
+        id: 'default',
+        font_size_body: document.getElementById('font-size-body').value,
+        font_size_table: document.getElementById('font-size-table').value,
+        kop_baris1: document.getElementById('kop1').value,
+        kop_baris2: document.getElementById('kop2').value,
+        kop_baris3: document.getElementById('kop3').value,
+        kop_alamat: document.getElementById('kop-alamat').value,
+        redaksi_pembuka: document.getElementById('pembuka').value,
+        redaksi_penutup: document.getElementById('penutup').value,
+        nama_rt: document.getElementById('nama-rt').value,
+        nama_rw: document.getElementById('nama-rw').value,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await supabase.from('pengaturan_surat').upsert([payload]);
+      
+      if (error) {
+        alert('Gagal menyimpan: ' + error.message);
+      } else {
+        info.textContent = 'Berhasil disimpan!';
+        setTimeout(() => info.textContent = '', 4000);
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Simpan Perubahan Template';
+    });
+
+    muatDataTemplate();
+  </script>
+</body>
+</html>
