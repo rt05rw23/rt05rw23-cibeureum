@@ -124,22 +124,22 @@
       Demikian surat pengantar ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya.
     </p>
 
-    <!-- AREA PENANDATANGAN -->
-    <div class="grid grid-cols-2 text-center mt-3" style="font-size: var(--body-size, 12pt);">
+    <!-- AREA PENANDATANGAN (Jarak Tanda Tangan Diperbesar) -->
+    <div class="grid grid-cols-2 text-center mt-2" style="font-size: var(--body-size, 12pt);">
       <div>
         <p class="mb-0.5">Mengetahui,</p>
-        <p class="font-bold mb-12">Ketua RW 23 Kel. Cibeureum</p>
+        <p class="font-bold mb-20">Ketua RW 23 Kel. Cibeureum</p>
         <p id="out-nama-rw" class="font-bold underline">( ........................................ )</p>
       </div>
       <div>
         <p class="mb-0.5">Cimahi, <span id="tanggal-hari-ini"></span></p>
-        <p class="font-bold mb-12">Ketua RT 05 / RW 23</p>
+        <p class="font-bold mb-20">Ketua RT 05 / RW 23</p>
         <p id="out-nama-rt" class="font-bold underline">( ........................................ )</p>
       </div>
     </div>
 
     <!-- QR CODE VALIDASI -->
-    <div class="mt-4 pt-2 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
+    <div class="mt-3 pt-2 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
       <div id="qrcode" class="p-1 bg-white border border-slate-200 rounded"></div>
       <p class="text-[9px] text-slate-600 mt-1 font-sans">
         Pindai (Scan) QR Code di atas untuk memvalidasi keaslian surat pengantar digital RT 05 / RW 23.
@@ -163,7 +163,6 @@
     async function loadTemplate() {
       const { data } = await supabase.from('pengaturan_surat').select('*').eq('id', 'default').single();
       if (data) {
-        // Terapkan ukuran font dinamis dari database
         if (data.font_size_body) {
           document.documentElement.style.setProperty('--body-size', data.font_size_body);
         }
