@@ -20,21 +20,19 @@
 
   <!-- PANEL KONTROL ATAS (Tidak ikut tercetak) -->
   <div class="no-print max-w-4xl mx-auto mb-5 space-y-4">
-    
-    <!-- Bar Aksi Utama -->
     <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-slate-900">Pengesahan & Cetak Surat Pengantar</h1>
           <span id="badge-register" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">Belum Teregister</span>
         </div>
-        <p class="text-xs text-slate-500 mt-0.5">Nomor surat dibuat otomatis. Klik "Sahkan & Cetak" untuk mencatat ke buku register & mengaktifkan QR.</p>
+        <p class="text-xs text-slate-500 mt-0.5">Nomor surat dibuat otomatis. Klik "Sahkan & Cetak" untuk mencatat ke buku register.</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-toggle-editor" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3.5 py-2.5 rounded-xl transition">
-          Atur Template & Kop
-        </button>
+        <a href="edit-template.html" target="_blank" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3.5 py-2.5 rounded-xl transition">
+          Edit Ukuran Font & Kop Surat
+        </a>
         <button id="btn-sahkan-cetak" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
           Sahkan, Register & Cetak PDF
         </button>
@@ -43,75 +41,10 @@
         </button>
       </div>
     </div>
-
-    <!-- PANEL EDITOR TEMPLATE & NOMOR SURAT -->
-    <div id="panel-editor" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 class="font-bold text-sm text-slate-900">Pengaturan Template Kop, Redaksi & Nomor Surat</h2>
-        <span class="text-xs text-slate-400">Perubahan langsung tampil di pratinjau surat</span>
-      </div>
-
-      <!-- Setting Nomor Surat Dokumen Ini -->
-      <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-100">
-        <label class="block text-xs font-bold text-blue-900 mb-1">Nomor Surat Otomatis (Dokumen Ini)</label>
-        <input type="text" id="in-nomor-surat" class="w-full sm:w-96 px-3 py-2 text-sm bg-white border border-blue-200 rounded-lg font-mono font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-blue-600">
-        <p class="text-[11px] text-blue-700 mt-1">Nomor urut dihitung otomatis berdasarkan arsip tahun berjalan, namun tetap dapat Anda sesuaikan.</p>
-      </div>
-
-      <!-- Setting Kop Surat & Penandatangan -->
-      <div class="grid sm:grid-cols-2 gap-4 text-xs">
-        <div class="space-y-3">
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Kop Baris 1 (RT / RW)</label>
-            <input type="text" id="in-kop1" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Kop Baris 2 (Kelurahan & Kecamatan)</label>
-            <input type="text" id="in-kop2" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Kop Baris 3 (Kota/Kabupaten)</label>
-            <input type="text" id="in-kop3" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Alamat Sekretariat Kop Surat</label>
-            <input type="text" id="in-kop-alamat" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Nama Ketua RT 05</label>
-              <input type="text" id="in-nama-rt" placeholder="Nama lengkap Ketua RT" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Nama Ketua RW 23</label>
-              <input type="text" id="in-nama-rw" placeholder="Nama lengkap Ketua RW" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-            </div>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Redaksi Pembuka Surat</label>
-            <textarea id="in-pembuka" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Redaksi Penutup Surat</label>
-            <textarea id="in-penutup" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-end pt-2 border-t border-slate-100">
-        <button id="btn-simpan-template" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl transition">
-          Simpan Pengaturan Template Permanen
-        </button>
-      </div>
-    </div>
-
   </div>
 
-  <!-- LEMBAR KERTAS SURAT A4 (Dibuat ringkas pas 1 halaman) -->
-  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-8 sm:p-10 shadow-md border border-slate-300 text-black leading-snug">
+  <!-- LEMBAR KERTAS SURAT A4 -->
+  <div class="kertas-a4 font-surat max-w-3xl mx-auto bg-white p-8 sm:p-10 shadow-md border border-slate-300 text-black leading-relaxed">
     
     <!-- KOP SURAT -->
     <div class="text-center border-b-4 border-double border-black pb-2 mb-4">
@@ -121,78 +54,78 @@
       <p id="out-kop-alamat" class="text-[11px] italic mt-0.5">Sekretariat: Lingkungan RT 05 RW 23 Kelurahan Cibeureum, Kota Cimahi</p>
     </div>
 
-    <!-- JUDUL & NOMOR SURAT (Konsisten: SURAT PENGANTAR) -->
+    <!-- JUDUL & NOMOR SURAT -->
     <div class="text-center mb-4">
       <h4 class="text-sm font-bold underline uppercase">SURAT PENGANTAR</h4>
       <p class="text-xs mt-0.5">Nomor: <span id="out-nomor" class="font-semibold">Memuat nomor...</span></p>
     </div>
 
     <!-- REDAKSI PEMBUKA -->
-    <p id="out-pembuka" class="text-xs mb-3 text-justify">
+    <p id="out-pembuka" class="mb-3 text-justify" style="font-size: var(--body-size, 12pt);">
       Yang bertanda tangan di bawah ini Ketua RT 05 / RW 23 Kelurahan Cibeureum, Kecamatan Cimahi Selatan, Kota Cimahi, dengan ini menerangkan bahwa warga kami:
     </p>
 
     <!-- BIODATA WARGA -->
-    <table class="w-full text-xs mb-3 leading-normal">
+    <table class="w-full mb-3 leading-normal" style="font-size: var(--table-size, 12pt);">
       <tr>
-        <td class="w-44 py-0.5 font-semibold">Nama Lengkap</td>
-        <td class="w-3 py-0.5">:</td>
-        <td class="py-0.5 font-bold uppercase" id="out-nama" contenteditable="true">Memuat...</td>
+        <td class="w-44 py-1 font-semibold">Nama Lengkap</td>
+        <td class="w-3 py-1">:</td>
+        <td class="py-1 font-bold uppercase" id="out-nama">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold">No. Kartu Keluarga (KK)</td>
-        <td class="py-0.5">:</td>
-        <td class="py-0.5" id="out-nokk" contenteditable="true">-</td>
+        <td class="py-1 font-semibold">No. Kartu Keluarga (KK)</td>
+        <td class="py-1">:</td>
+        <td class="py-1" id="out-nokk">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold">NIK</td>
-        <td class="py-0.5">:</td>
-        <td class="py-0.5" id="out-nik" contenteditable="true">-</td>
+        <td class="py-1 font-semibold">NIK</td>
+        <td class="py-1">:</td>
+        <td class="py-1" id="out-nik">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold">Tempat, Tanggal Lahir</td>
-        <td class="py-0.5">:</td>
-        <td class="py-0.5" id="out-ttl" contenteditable="true">-</td>
+        <td class="py-1 font-semibold">Tempat, Tanggal Lahir</td>
+        <td class="py-1">:</td>
+        <td class="py-1" id="out-ttl">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold">Jenis Kelamin</td>
-        <td class="py-0.5">:</td>
-        <td class="py-0.5" id="out-jk" contenteditable="true">-</td>
+        <td class="py-1 font-semibold">Jenis Kelamin</td>
+        <td class="py-1">:</td>
+        <td class="py-1" id="out-jk">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold">Agama</td>
-        <td class="py-0.5">:</td>
-        <td class="py-0.5" id="out-agama" contenteditable="true">-</td>
+        <td class="py-1 font-semibold">Agama</td>
+        <td class="py-1">:</td>
+        <td class="py-1" id="out-agama">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold">Pekerjaan</td>
-        <td class="py-0.5">:</td>
-        <td class="py-0.5" id="out-pekerjaan" contenteditable="true">-</td>
+        <td class="py-1 font-semibold">Pekerjaan</td>
+        <td class="py-1">:</td>
+        <td class="py-1" id="out-pekerjaan">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold align-top">Alamat</td>
-        <td class="py-0.5 font-semibold align-top">:</td>
-        <td class="py-0.5" id="out-alamat" contenteditable="true">-</td>
+        <td class="py-1 font-semibold align-top">Alamat</td>
+        <td class="py-1 font-semibold align-top">:</td>
+        <td class="py-1" id="out-alamat">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold align-top">Pengantar Untuk</td>
-        <td class="py-0.5 font-semibold align-top">:</td>
-        <td class="py-0.5 font-bold" id="out-jenis" contenteditable="true">-</td>
+        <td class="py-1 font-semibold align-top">Pengantar Untuk</td>
+        <td class="py-1 font-semibold align-top">:</td>
+        <td class="py-1 font-bold" id="out-jenis">-</td>
       </tr>
       <tr>
-        <td class="py-0.5 font-semibold align-top">Keperluan / Maksud</td>
-        <td class="py-0.5 font-semibold align-top">:</td>
-        <td class="py-0.5" id="out-keperluan" contenteditable="true">-</td>
+        <td class="py-1 font-semibold align-top">Keperluan / Maksud</td>
+        <td class="py-1 font-semibold align-top">:</td>
+        <td class="py-1" id="out-keperluan">-</td>
       </tr>
     </table>
 
     <!-- REDAKSI PENUTUP -->
-    <p id="out-penutup" class="text-xs mb-4 text-justify">
+    <p id="out-penutup" class="mb-4 text-justify" style="font-size: var(--body-size, 12pt);">
       Demikian surat pengantar ini dibuat dengan sebenarnya dan diberikan kepada yang bersangkutan untuk dapat dipergunakan sebagaimana mestinya.
     </p>
 
     <!-- AREA PENANDATANGAN -->
-    <div class="grid grid-cols-2 text-xs text-center mt-3">
+    <div class="grid grid-cols-2 text-center mt-3" style="font-size: var(--body-size, 12pt);">
       <div>
         <p class="mb-0.5">Mengetahui,</p>
         <p class="font-bold mb-12">Ketua RW 23 Kel. Cibeureum</p>
@@ -205,7 +138,7 @@
       </div>
     </div>
 
-    <!-- QR CODE VALIDASI KEASLIAN SURAT -->
+    <!-- QR CODE VALIDASI -->
     <div class="mt-4 pt-2 border-t border-dashed border-slate-300 flex flex-col items-center justify-center text-center">
       <div id="qrcode" class="p-1 bg-white border border-slate-200 rounded"></div>
       <p class="text-[9px] text-slate-600 mt-1 font-sans">
@@ -227,79 +160,27 @@
 
     let nextUrutTerhitung = 1;
 
-    document.getElementById('btn-toggle-editor').addEventListener('click', () => {
-      document.getElementById('panel-editor').classList.toggle('hidden');
-    });
-
-    const bindLive = (inputId, outputId, prefix = '') => {
-      document.getElementById(inputId).addEventListener('input', (e) => {
-        document.getElementById(outputId).textContent = prefix + e.target.value;
-      });
-    };
-    bindLive('in-nomor-surat', 'out-nomor');
-    bindLive('in-kop1', 'out-kop1');
-    bindLive('in-kop2', 'out-kop2');
-    bindLive('in-kop3', 'out-kop3');
-    bindLive('in-kop-alamat', 'out-kop-alamat');
-    bindLive('in-pembuka', 'out-pembuka');
-    bindLive('in-penutup', 'out-penutup');
-    bindLive('in-nama-rt', 'out-nama-rt');
-    bindLive('in-nama-rw', 'out-nama-rw');
-
     async function loadTemplate() {
       const { data } = await supabase.from('pengaturan_surat').select('*').eq('id', 'default').single();
       if (data) {
-        document.getElementById('in-kop1').value = data.kop_baris1 || '';
+        // Terapkan ukuran font dinamis dari database
+        if (data.font_size_body) {
+          document.documentElement.style.setProperty('--body-size', data.font_size_body);
+        }
+        if (data.font_size_table) {
+          document.documentElement.style.setProperty('--table-size', data.font_size_table);
+        }
+
         document.getElementById('out-kop1').textContent = data.kop_baris1 || '';
-
-        document.getElementById('in-kop2').value = data.kop_baris2 || '';
         document.getElementById('out-kop2').textContent = data.kop_baris2 || '';
-
-        document.getElementById('in-kop3').value = data.kop_baris3 || '';
         document.getElementById('out-kop3').textContent = data.kop_baris3 || '';
-
-        document.getElementById('in-kop-alamat').value = data.kop_alamat || '';
         document.getElementById('out-kop-alamat').textContent = data.kop_alamat || '';
-
-        document.getElementById('in-pembuka').value = data.redaksi_pembuka || '';
         document.getElementById('out-pembuka').textContent = data.redaksi_pembuka || '';
-
-        document.getElementById('in-penutup').value = data.redaksi_penutup || '';
         document.getElementById('out-penutup').textContent = data.redaksi_penutup || '';
-
-        document.getElementById('in-nama-rt').value = data.nama_rt || '';
         document.getElementById('out-nama-rt').textContent = data.nama_rt || '( ........................................ )';
-
-        document.getElementById('in-nama-rw').value = data.nama_rw || '';
         document.getElementById('out-nama-rw').textContent = data.nama_rw || '( ........................................ )';
       }
     }
-
-    document.getElementById('btn-simpan-template').addEventListener('click', async () => {
-      const btn = document.getElementById('btn-simpan-template');
-      btn.textContent = 'Menyimpan...';
-      btn.disabled = true;
-
-      const payload = {
-        id: 'default',
-        kop_baris1: document.getElementById('in-kop1').value,
-        kop_baris2: document.getElementById('in-kop2').value,
-        kop_baris3: document.getElementById('in-kop3').value,
-        kop_alamat: document.getElementById('in-kop-alamat').value,
-        redaksi_pembuka: document.getElementById('in-pembuka').value,
-        redaksi_penutup: document.getElementById('in-penutup').value,
-        nama_rt: document.getElementById('in-nama-rt').value,
-        nama_rw: document.getElementById('in-nama-rw').value,
-        updated_at: new Date().toISOString()
-      };
-
-      const { error } = await supabase.from('pengaturan_surat').upsert([payload]);
-      if (error) alert('Gagal menyimpan template: ' + error.message);
-      else alert('Pengaturan template kop, redaksi, dan nama RT/RW berhasil disimpan permanen!');
-
-      btn.textContent = 'Simpan Pengaturan Template Permanen';
-      btn.disabled = false;
-    });
 
     async function loadSuratData() {
       if (!suratId) return;
@@ -322,7 +203,6 @@
       document.getElementById('out-keperluan').textContent = data.keperluan || 'Pengurusan administrasi kependudukan';
 
       if (data.nomor_surat && data.teregister) {
-        document.getElementById('in-nomor-surat').value = data.nomor_surat;
         document.getElementById('out-nomor').textContent = data.nomor_surat;
         nextUrutTerhitung = data.nomor_urut || 1;
 
@@ -348,7 +228,6 @@
         const padUrut = String(nextUrutTerhitung).padStart(3, '0');
         const nomorOtomatis = `${padUrut} / SP-RT05 / RW23 / ${bulanRomawi} / ${tahunIni}`;
 
-        document.getElementById('in-nomor-surat').value = nomorOtomatis;
         document.getElementById('out-nomor').textContent = nomorOtomatis;
       }
 
@@ -367,7 +246,7 @@
     document.getElementById('btn-sahkan-cetak').addEventListener('click', async () => {
       if (!suratId) return;
 
-      const nomorFinal = document.getElementById('in-nomor-surat').value.trim();
+      const nomorFinal = document.getElementById('out-nomor').textContent.trim();
       const waktuTtd = new Date().toISOString();
 
       const { error } = await supabase
