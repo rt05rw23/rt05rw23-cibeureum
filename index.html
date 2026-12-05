@@ -26,7 +26,7 @@
       </div>
       <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#pengumuman" class="hover:text-blue-600 transition">Pengumuman</a>
-        <a href="#layanan" class="hover:text-blue-600 transition">Layanan Surat</a>
+        <a href="pengantar.html" class="hover:text-blue-600 transition">Layanan Surat</a>
         <a href="#keuangan" class="hover:text-blue-600 transition">Transparansi Kas</a>
         <a href="#pengurus" class="hover:text-blue-600 transition">Pengurus</a>
       </div>
@@ -49,8 +49,8 @@
         Pusat informasi kegiatan lingkungan, pengajuan surat pengantar online, dan laporan transparansi kas warga Kelurahan Cibeureum.
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="#layanan" class="bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl shadow-sm hover:bg-blue-50 transition">
-          Ajukan Surat Pengantar
+        <a href="pengantar.html" class="bg-white text-blue-700 font-semibold px-6 py-3 rounded-xl shadow-sm hover:bg-blue-50 transition">
+          Formulir Pengajuan Surat
         </a>
         <a href="#keuangan" class="bg-blue-800/60 text-white border border-blue-400/30 font-semibold px-6 py-3 rounded-xl hover:bg-blue-800 transition">
           Cek Laporan Kas RT
@@ -72,120 +72,35 @@
       </div>
     </section>
 
-    <!-- Section 2: Layanan Surat Pengantar Online -->
-    <section id="layanan" class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Pengajuan Surat Pengantar</h3>
-        <p class="text-sm text-slate-500 mb-6">Lengkapi data diri di bawah ini dengan benar untuk pembuatan surat pengantar.</p>
-        
-        <form id="form-surat" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap (Sesuai KTP)</label>
-            <input type="text" id="nama" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="Contoh: Budi Santoso">
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">No. Kartu Keluarga (KK)</label>
-              <input type="text" id="no_kk" maxlength="16" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="327701...">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">NIK (16 Digit)</label>
-              <input type="text" id="nik" maxlength="16" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="327701...">
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tempat, Tanggal Lahir</label>
-              <input type="text" id="ttl" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="Cimahi, 20 Agt 1999">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp</label>
-              <input type="tel" id="wa" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="0812...">
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Kelamin</label>
-              <select id="jenis_kelamin" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white outline-none">
-                <option value="Laki-laki">Laki-laki</option>
-                <option value="Perempuan">Perempuan</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Agama</label>
-              <select id="agama" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white outline-none">
-                <option value="Islam">Islam</option>
-                <option value="Kristen">Kristen</option>
-                <option value="Katolik">Katolik</option>
-                <option value="Hindu">Hindu</option>
-                <option value="Buddha">Buddha</option>
-                <option value="Konghucu">Konghucu</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Pekerjaan</label>
-            <input type="text" id="pekerjaan" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="Karyawan Swasta / Wiraswasta">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap di RT 05</label>
-            <textarea id="alamat" rows="2" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none">Jl. Cibeureum RT 05 / RW 23</textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Surat Pengantar</label>
-            <select id="jenis_surat" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none bg-white">
-              <option value="Pengantar KTP / KK">Pengantar Pembuatan KTP / KK</option>
-              <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
-              <option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
-              <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu (SKTM)</option>
-              <option value="Surat Pengantar Nikah">Surat Pengantar Nikah</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Keperluan / Keterangan Tambahan</label>
-            <textarea id="keperluan" rows="2" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" placeholder="Keperluan detail pengajuan surat..."></textarea>
-          </div>
-
-          <button type="submit" id="btn-submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition shadow-sm">
-            Kirim Pengajuan
-          </button>
-        </form>
+    <!-- Section 2: Pantau Status & Unduh Surat Warga -->
+    <section id="layanan" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-2xl font-bold text-slate-900">Pantau Status & Unduh Surat</h3>
+          <p class="text-sm text-slate-500 mt-1">Cari nama Anda, masukkan NIK, dan unduh surat jika sudah selesai diproses.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <input type="text" id="search-surat" placeholder="Cari nama / jenis surat..." class="w-full sm:w-64 px-3.5 py-2.5 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
+          <a href="pengantar.html" class="w-full sm:w-auto text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-5 py-3 rounded-xl shadow-sm transition">
+            + Ajukan Surat Baru
+          </a>
+        </div>
       </div>
 
-      <!-- Status Pengajuan Terbaru & Fitur Pencarian & Konfirmasi NIK Unduh PDF -->
-      <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">Pantau Status Pengajuan</h3>
-            <p class="text-xs text-slate-500">Cari nama Anda dan unduh surat jika sudah selesai</p>
-          </div>
-          <div>
-            <input type="text" id="search-surat" placeholder="Cari nama / jenis surat..." class="w-full sm:w-56 px-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-600">
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
-                <th class="py-3 px-2">Pemohon</th>
-                <th class="py-3 px-2">Jenis Surat</th>
-                <th class="py-3 px-2">Status</th>
-                <th class="py-3 px-2 text-right">Aksi PDF</th>
-              </tr>
-            </thead>
-            <tbody id="tabel-surat" class="divide-y divide-slate-100 text-sm">
-              <tr><td colspan="4" class="py-4 text-center text-slate-400 text-xs">Memuat data...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+              <th class="py-3 px-3">Pemohon</th>
+              <th class="py-3 px-3">Jenis Surat</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3 text-right">Aksi PDF</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-surat" class="divide-y divide-slate-100 text-sm">
+            <tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">Memuat data pengajuan...</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -212,7 +127,7 @@
             </tr>
           </thead>
           <tbody id="tabel-kas" class="divide-y divide-slate-100 text-sm">
-            <tr><td colspan="4" class="py-4 text-center text-slate-400 text-xs">Belum ada catatan transaksi kas.</td></tr>
+            <tr><td colspan="4" class="py-4 text-center text-slate-400 text-xs">Memuat data kas...</td></tr>
           </tbody>
         </table>
       </div>
@@ -258,7 +173,7 @@
     <p>&copy; 2026 Kepengurusan RT 05 / RW 23 Kelurahan Cibeureum. Dikelola secara digital untuk warga.</p>
   </footer>
 
-  <!-- SCRIPT UTAMA -->
+  <!-- SCRIPT UTAMA INDEX -->
   <script type="module">
     import { supabase } from './js/config.js';
 
@@ -349,14 +264,14 @@
 
         return `
           <tr>
-            <td class="py-3 px-2 font-medium text-slate-800">${s.nama_pemohon}</td>
-            <td class="py-3 px-2 text-slate-600 text-xs">${s.jenis_surat}</td>
-            <td class="py-3 px-2">
+            <td class="py-3 px-3 font-medium text-slate-800">${s.nama_pemohon}</td>
+            <td class="py-3 px-3 text-slate-600 text-xs">${s.jenis_surat}</td>
+            <td class="py-3 px-3">
               <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${s.status === 'Selesai' ? 'bg-emerald-50 text-emerald-700' : (s.status === 'Diproses' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700')}">
                 ${s.status}
               </span>
             </td>
-            <td class="py-3 px-2 text-right">${aksiBtn}</td>
+            <td class="py-3 px-3 text-right">${aksiBtn}</td>
           </tr>
         `;
       }).join('');
@@ -373,46 +288,11 @@
         return;
       }
 
-      // Jika NIK sesuai, buka halaman cetak dengan menyertakan ID
       window.open(`cetak-surat.html?id=${suratId}`, '_blank');
     };
 
     document.getElementById('search-surat').addEventListener('input', (e) => {
       loadSurat(e.target.value);
-    });
-
-    document.getElementById('form-surat').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btn-submit');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-
-      const payload = {
-        nama_pemohon: document.getElementById('nama').value,
-        no_kk: document.getElementById('no_kk').value,
-        nik: document.getElementById('nik').value,
-        ttl: document.getElementById('ttl').value,
-        no_wa: document.getElementById('wa').value,
-        jenis_kelamin: document.getElementById('jenis_kelamin').value,
-        agama: document.getElementById('agama').value,
-        pekerjaan: document.getElementById('pekerjaan').value,
-        alamat: document.getElementById('alamat').value,
-        jenis_surat: document.getElementById('jenis_surat').value,
-        keperluan: document.getElementById('keperluan').value
-      };
-
-      const { error } = await supabase.from('pengajuan_surat').insert([payload]);
-      
-      if (error) {
-        alert('Gagal mengirim pengajuan: ' + error.message);
-      } else {
-        alert('Pengajuan surat berhasil dikirim! Pengurus RT akan segera memprosesnya.');
-        e.target.reset();
-        allSuratData = [];
-        loadSurat();
-      }
-      btn.disabled = false;
-      btn.textContent = 'Kirim Pengajuan';
     });
 
     loadPengumuman();
